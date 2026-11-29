@@ -35,35 +35,29 @@
                 <!-- Center Draggable Region -->
                 <Region fx:id="titleBarDragSpacer" HBox.hgrow="ALWAYS" />
 
-                <!-- Security & System Status Pill in Title Bar -->
-                <HBox alignment="CENTER" spacing="6" styleClass="titlebar-security-pill">
-                    <Label text="🛡️" style="-fx-font-size: 11px;" />
-                    <Label text="Simulasi Interaktif PBO" styleClass="titlebar-security-text" />
-                </HBox>
-
                 <!-- Window Control Buttons (Minimize, Maximize/Restore, Close) -->
                 <HBox alignment="CENTER_RIGHT" spacing="0" styleClass="window-controls-container">
-                    <Button fx:id="btnWinMinimize" text="—" onAction="#handleWindowMinimize" styleClass="win-ctrl-btn, win-btn-minimize" focusTraversable="false" />
-                    <Button fx:id="btnWinMaximize" text="▢" onAction="#handleWindowMaximize" styleClass="win-ctrl-btn, win-btn-maximize" focusTraversable="false" />
-                    <Button fx:id="btnWinClose" text="✕" onAction="#handleWindowClose" styleClass="win-ctrl-btn, win-btn-close" focusTraversable="false" />
+                    <Button fx:id="btnWinMinimize" accessibleText="Minimalkan jendela" text="—" onAction="#handleWindowMinimize" styleClass="win-ctrl-btn, win-btn-minimize" />
+                    <Button fx:id="btnWinMaximize" accessibleText="Maksimalkan atau pulihkan jendela" text="▢" onAction="#handleWindowMaximize" styleClass="win-ctrl-btn, win-btn-maximize" />
+                    <Button fx:id="btnWinClose" accessibleText="Tutup jendela" text="✕" onAction="#handleWindowClose" styleClass="win-ctrl-btn, win-btn-close" />
                 </HBox>
             </HBox>
 
             <!-- Row 2: Main Navigation Bar -->
             <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="10">
-                <Button fx:id="btnNavPesan" text="💬 Simulasi Pesan" onAction="#handleNavPesan" styleClass="nav-button" />
-                <Button fx:id="btnNavTelepon" text="📞 Simulasi Telepon" onAction="#handleNavTelepon" styleClass="nav-button" />
-                <Button fx:id="btnNavAnalisis" text="🔍 Analisis Tangkapan Layar" onAction="#handleNavAnalisis" styleClass="nav-button" />
-                <Button fx:id="btnNavEdukasi" text="📚 Modul Edukasi" onAction="#handleNavEdukasi" styleClass="nav-button" />
-                <Button fx:id="btnNavRiwayat" text="📜 Riwayat Aktivitas" onAction="#handleNavRiwayat" styleClass="nav-button" />
-                <Button fx:id="btnNavAdmin" text="⚙️ Admin Panel" onAction="#handleNavAdmin" styleClass="nav-button" />
+                <Button fx:id="btnNavPesan" text="Simulasi Pesan" onAction="#handleNavPesan" styleClass="nav-button" />
+                <Button fx:id="btnNavTelepon" text="Simulasi Telepon" onAction="#handleNavTelepon" styleClass="nav-button" />
+                <Button fx:id="btnNavAnalisis" text="Analisis OCR" onAction="#handleNavAnalisis" styleClass="nav-button" />
+                <Button fx:id="btnNavEdukasi" text="Edukasi" onAction="#handleNavEdukasi" styleClass="nav-button" />
+                <Button fx:id="btnNavRiwayat" text="Riwayat" onAction="#handleNavRiwayat" styleClass="nav-button" />
+                <Button fx:id="btnNavAdmin" text="Admin" onAction="#handleNavAdmin" styleClass="nav-button" />
             </HBox>
         </VBox>
     </top>
 
     <!-- Content Center StackPane -->
     <center>
-        <StackPane fx:id="contentArea" style="-fx-padding: 8px 12px;">
+        <StackPane fx:id="contentArea" styleClass="app-content">
             <!-- Dynamic view loaded here -->
         </StackPane>
     </center>
@@ -72,18 +66,12 @@
     <bottom>
         <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="12">
             <HBox alignment="CENTER_LEFT" spacing="6">
-                <Label text="🟢" style="-fx-font-size: 9px;" />
-                <Label text="Sistem Siap" styleClass="status-label-bold" />
+                <Label text="Ctrl+1–6  Navigasi  ·  F1  Edukasi" styleClass="status-label-bold" />
             </HBox>
-            <Separator orientation="VERTICAL" />
-            <Label text="Mode: Standalone / Mock Engine" styleClass="status-label" />
-            <Separator orientation="VERTICAL" />
-            <Label text="Pintasan: [Ctrl+1..6] Navigasi • [F1] Edukasi • [Ctrl+Q] Keluar" styleClass="status-label" />
 
             <Region HBox.hgrow="ALWAYS" />
 
-            <Button text="ℹ️ Tentang Aplikasi" onAction="#handleTentangAplikasi" styleClass="btn-status-about" />
-            <Label text="v1.0.0 (Custom UI Edition)" styleClass="status-label" />
+            <Button text="Tentang" onAction="#handleTentangAplikasi" styleClass="btn-status-about" />
         </HBox>
     </bottom>
 

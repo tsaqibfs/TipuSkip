@@ -10,41 +10,40 @@
 
     <!-- Left Sidebar: Skenario Selector, Theme Switcher & Realtime Stats -->
     <left>
-        <VBox spacing="9" prefWidth="285" styleClass="card">
-            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-            <Label text="📞 Simulasi Telepon &amp; Dialer" styleClass="card-title" />
+        <ScrollPane prefWidth="246" fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll">
+        <VBox spacing="10" styleClass="card, simulation-settings">
+            <Label text="Simulasi telepon" styleClass="card-title" />
             <Label text="Latih kewaspadaan menghadapi penipuan suara (vishing) di telepon seluler atau panggilan media sosial." styleClass="card-subtitle" wrapText="true" />
 
             <Separator />
 
             <!-- Phone Platform Switcher -->
             <VBox spacing="6">
-                <Label text="🎨 Tampilan Panggilan Platform:" style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #1e293b;" />
+                <Label text="Tema panggilan" styleClass="field-label" />
                 <ComboBox fx:id="cbPhonePlatform" promptText="-- Ganti Tampilan Panggilan --" maxWidth="Infinity" styleClass="platform-combobox" />
             </VBox>
 
             <!-- Scenario Selection -->
             <VBox spacing="6">
-                <Label text="Pilih Skenario Panggilan:" style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #1e293b;" />
+                <Label text="Skenario panggilan" styleClass="field-label" />
                 <ComboBox fx:id="cbSkenario" promptText="-- Pilih Skenario Telepon --" maxWidth="Infinity" style="-fx-cursor: hand;" />
             </VBox>
 
             <!-- Scenario Details Box -->
-            <VBox spacing="6" style="-fx-background-color: #f8fafc; -fx-padding: 10px; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px;">
+            <HBox spacing="8">
+                <Button fx:id="btnMulaiPanggilan" text="Mulai" accessibleText="Mulai panggilan" minWidth="-Infinity" onAction="#handleMulaiPanggilan" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn-primary" />
+                <Button fx:id="btnTutupPanggilan" text="Tolak" accessibleText="Tolak atau tutup panggilan" minWidth="-Infinity" onAction="#handleTutupPanggilan" styleClass="btn-danger" />
+            </HBox>
+
+            <VBox spacing="6" styleClass="inset-panel">
                 <HBox spacing="8" alignment="CENTER_LEFT">
-                    <Label fx:id="lblKategori" text="Kategori: -" styleClass="edu-tag" />
+                    <Label fx:id="lblKategori" wrapText="true" minWidth="0" text="Kategori: -" styleClass="edu-tag" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="lblKesulitan" text="SEDANG" styleClass="badge-sedang" />
+                    <Label fx:id="lblKesulitan" minWidth="-Infinity" text="SEDANG" styleClass="badge-sedang" />
                 </HBox>
                 <Label fx:id="lblDeskripsi" text="Pilih skenario untuk memulai simulasi panggilan masuk." wrapText="true" style="-fx-text-fill: #475569; -fx-font-size: 12px;" />
             </VBox>
 
-            <HBox spacing="8">
-                <Button fx:id="btnMulaiPanggilan" text="📞 Mulai Panggilan" onAction="#handleMulaiPanggilan" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn-primary" />
-                <Button fx:id="btnTutupPanggilan" text="🛑 Tutup / Tolak" onAction="#handleTutupPanggilan" styleClass="btn-danger" />
-            </HBox>
-
-            <Region VBox.vgrow="ALWAYS" />
 
             <!-- Phone Call Education Tip Card -->
             <VBox spacing="4" style="-fx-background-color: #fefce8; -fx-border-color: #fef08a; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 10px;">
@@ -53,22 +52,24 @@
             </VBox>
 
             <!-- Score Live Box -->
-            <VBox spacing="6" style="-fx-background-color: #eff6ff; -fx-padding: 12px; -fx-background-radius: 10px; -fx-border-color: #bfdbfe; -fx-border-radius: 10px;">
+            <VBox spacing="6" styleClass="inset-panel">
                 <HBox alignment="CENTER_LEFT">
                     <VBox spacing="2">
                         <Label text="Skor Kewaspadaan" style="-fx-font-size: 11px; -fx-text-fill: #1e40af; -fx-font-weight: bold;" />
-                        <Label fx:id="lblSkorLive" text="100 / 100" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1d4ed8;" />
+                        <Label fx:id="lblSkorLive" text="100 / 100" styleClass="score-value" />
                     </VBox>
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="lblSkorStatus" text="🛡️ AMAN" styleClass="badge-rendah" />
+                    <Label fx:id="lblSkorStatus" minWidth="-Infinity" text="🛡️ AMAN" styleClass="badge-rendah" />
                 </HBox>
             </VBox>
         </VBox>
+        </ScrollPane>
     </left>
 
     <!-- Center: SmartPhone Frame with Caller ID & Interactive Dialer -->
     <center>
-        <VBox spacing="10" alignment="TOP_CENTER" style="-fx-padding: 0 0 0 10;">
+        <ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" styleClass="content-scroll">
+        <VBox spacing="10" alignment="TOP_CENTER" styleClass="simulation-main">
             <!-- Smartphone Shell Container -->
             <HBox spacing="12" VBox.vgrow="ALWAYS">
                 <!-- Phone Display (Caller ID & Speech Dialogue) -->
@@ -82,46 +83,45 @@
                     </HBox>
 
                     <!-- Caller ID Profile -->
-                    <VBox fx:id="phoneScreen" alignment="CENTER" spacing="8" styleClass="phone-screen" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="phoneScreen" alignment="CENTER" spacing="6" styleClass="phone-screen" VBox.vgrow="ALWAYS">
                         <StackPane fx:id="avatarContainer" styleClass="phone-avatar">
                             <Label fx:id="lblAvatarIcon" text="📞" style="-fx-font-size: 36px; -fx-text-fill: #ffffff;" />
                         </StackPane>
 
-                        <Label fx:id="lblCallerName" text="Panggilan Masuk" styleClass="phone-caller-name" />
+                        <Label fx:id="lblCallerName" wrapText="true" textAlignment="CENTER" text="Panggilan Masuk" styleClass="phone-caller-name" />
                         <Label fx:id="lblCallerNumber" text="+62-812-XXXX-XXXX" styleClass="phone-caller-number" />
 
                         <!-- Truecaller-style Scam Indicator Badge -->
                         <HBox alignment="CENTER">
-                            <Label fx:id="lblSpamBadge" text="⚠️ Dilaporkan Komunitas: Potensi Penipuan (Spam OTP)" styleClass="phone-spam-badge" />
+                            <Label fx:id="lblSpamBadge" text="Potensi penipuan" styleClass="phone-spam-badge" />
                         </HBox>
 
                         <HBox alignment="CENTER" spacing="8">
-                            <Label fx:id="lblCallStatus" text="Status: Menunggu Panggilan Dimulai..." styleClass="phone-status" />
-                            <Label fx:id="lblCallTimer" text="00:00" styleClass="phone-timer" />
+                            <Label fx:id="lblCallStatus" wrapText="true" text="Menunggu panggilan" styleClass="phone-status" />
+                            <Label fx:id="lblCallTimer" minWidth="-Infinity" text="00:00" styleClass="phone-timer" />
                         </HBox>
 
                         <!-- Caller Dialogue Transcription Box -->
-                        <VBox alignment="CENTER" maxWidth="500" style="-fx-background-color: rgba(255,255,255,0.08); -fx-padding: 14px; -fx-background-radius: 12px; -fx-border-color: rgba(255,255,255,0.15); -fx-border-radius: 12px;">
+                        <VBox alignment="CENTER" maxWidth="500" style="-fx-background-color: rgba(255,255,255,0.08); -fx-padding: 9px; -fx-background-radius: 12px; -fx-border-color: rgba(255,255,255,0.15); -fx-border-radius: 12px;">
                             <HBox alignment="CENTER_LEFT" spacing="6">
                                 <Label text="🎙️ Suara Penelepon:" style="-fx-font-size: 11px; -fx-text-fill: #38bdf8; -fx-font-weight: bold;" />
                             </HBox>
-                            <Label fx:id="lblDialogue" text="&quot;Tekan tombol 'Mulai Panggilan' di sebelah kiri untuk menerima panggilan simulasi.&quot;"
+                            <Label fx:id="lblDialogue" minHeight="-Infinity" text="Mulai panggilan untuk mendengar simulasi."
                                    wrapText="true" textAlignment="CENTER" style="-fx-text-fill: #f8fafc; -fx-font-size: 14px; -fx-font-style: italic; -fx-padding: 6 0 0 0;" />
                         </VBox>
 
-                        <Region VBox.vgrow="ALWAYS" />
 
                         <!-- Phone Control Actions (Answer / Hang up) -->
                         <HBox alignment="CENTER" spacing="32" style="-fx-padding: 8px 0 4px 0;">
                             <VBox alignment="CENTER" spacing="4">
-                                <Button fx:id="btnAnswer" onAction="#handleAnswerCall" styleClass="call-btn-circle-accept">
+                                <Button fx:id="btnAnswer" accessibleText="Angkat panggilan" onAction="#handleAnswerCall" styleClass="call-btn-circle-accept">
                                     <graphic><Label text="📞" style="-fx-font-size: 22px; -fx-text-fill: white;" /></graphic>
                                 </Button>
                                 <Label text="Angkat" style="-fx-font-size: 11px; -fx-text-fill: #94a3b8;" />
                             </VBox>
 
                             <VBox alignment="CENTER" spacing="4">
-                                <Button fx:id="btnHangup" onAction="#handleTutupPanggilan" styleClass="call-btn-circle-hangup">
+                                <Button fx:id="btnHangup" accessibleText="Tutup panggilan" onAction="#handleTutupPanggilan" styleClass="call-btn-circle-hangup">
                                     <graphic><Label text="❌" style="-fx-font-size: 20px; -fx-text-fill: white;" /></graphic>
                                 </Button>
                                 <Label text="Tutup / Tolak" style="-fx-font-size: 11px; -fx-text-fill: #94a3b8;" />
@@ -131,9 +131,9 @@
                 </VBox>
 
                 <!-- Interactive Phone Keypad Dialer Panel -->
-                <VBox spacing="8" prefWidth="210" styleClass="dialer-box">
+                <VBox spacing="8" prefWidth="176" styleClass="dialer-box">
                     <HBox alignment="CENTER_LEFT">
-                        <Label text="⌨️ Keypad Dialer" style="-fx-text-fill: #f8fafc; -fx-font-weight: bold; -fx-font-size: 13px;" />
+                        <Label text="Papan angka" style="-fx-text-fill: #f8fafc; -fx-font-weight: bold; -fx-font-size: 13px;" />
                         <Region HBox.hgrow="ALWAYS" />
                         <Button fx:id="btnBackspace" text="⌫" onAction="#handleDialerBackspace" style="-fx-background-color: #334155; -fx-text-fill: #f8fafc; -fx-cursor: hand;" />
                     </HBox>
@@ -186,6 +186,7 @@
                 </VBox>
             </VBox>
         </VBox>
+        </ScrollPane>
     </center>
 
 </BorderPane>

@@ -1,94 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 
-<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.tipuskip.controller.AnalisisController"
             stylesheets="@../css/style.css">
-
-    <VBox spacing="20" style="-fx-padding: 10px;">
-
-        <!-- Header Card: Upload Area -->
-        <VBox spacing="12" styleClass="card">
-            <Label text="🔍 Analisis Tangkapan Layar Percakapan" styleClass="card-title" />
-            <Label text="Unggah tangkapan layar (screenshot) pesan WhatsApp, SMS, atau Telegram untuk dideteksi pola indikator penipuannya secara otomatis."
+    <VBox spacing="14" styleClass="page">
+        <VBox spacing="4">
+            <Label text="Analisis tangkapan layar" styleClass="card-title" />
+            <Label text="Periksa indikator penipuan pada tangkapan layar percakapan."
                    styleClass="card-subtitle" wrapText="true" />
-
-            <HBox spacing="16" alignment="CENTER_LEFT">
-                <Button fx:id="btnPilihGambar" text="📁 Pilih Berkas Gambar..." onAction="#handlePilihGambar" styleClass="btn-secondary" />
-                <Label fx:id="lblNamaFile" text="Belum ada gambar dipilih" style="-fx-text-fill: #64748b; -fx-font-style: italic;" />
-                <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="btnMulaiAnalisis" text="🚀 Mulai Analisis OCR" onAction="#handleMulaiAnalisis" disable="true" styleClass="btn-primary" />
-            </HBox>
-
-            <!-- Preview Image & Progress Bar -->
-            <HBox spacing="16" alignment="CENTER_LEFT">
-                <ImageView fx:id="imgPreview" fitWidth="120" fitHeight="120" preserveRatio="true" />
-                <VBox spacing="6" HBox.hgrow="ALWAYS">
-                    <Label fx:id="lblStatusProses" text="Siap menganalisis..." style="-fx-font-size: 13px; -fx-text-fill: #475569;" />
-                    <ProgressBar fx:id="progressBar" progress="0.0" visible="false" maxWidth="Infinity" />
-                </VBox>
-            </HBox>
         </VBox>
 
-        <!-- Result Section (visible after analysis) -->
-        <VBox fx:id="resultSection" visible="false" managed="false" spacing="16">
+        <VBox spacing="12" styleClass="card">
+            <HBox spacing="14" alignment="CENTER_LEFT">
+                <StackPane prefWidth="104" minWidth="104" prefHeight="88" styleClass="ocr-preview">
+                    <ImageView fx:id="imgPreview" fitWidth="94" fitHeight="78" preserveRatio="true" />
+                </StackPane>
+                <VBox spacing="5" HBox.hgrow="ALWAYS" minWidth="0">
+                    <Label text="Tangkapan layar" styleClass="section-title" />
+                    <Label fx:id="lblNamaFile" text="Belum ada gambar dipilih" wrapText="true" styleClass="muted-text" />
+                    <Label text="PNG, JPG, JPEG, atau BMP · Maksimal 10 MB" styleClass="card-subtitle" wrapText="true" />
+                </VBox>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button fx:id="btnPilihGambar" text="Pilih gambar" onAction="#handlePilihGambar" styleClass="btn-secondary" />
+                <Button fx:id="btnMulaiAnalisis" text="Mulai analisis" onAction="#handleMulaiAnalisis" disable="true" styleClass="btn-primary" />
+            </HBox>
+            <Label fx:id="lblStatusProses" text="Pilih gambar untuk memulai." wrapText="true" styleClass="muted-text" />
+            <ProgressBar fx:id="progressBar" progress="0.0" visible="false" maxWidth="Infinity" styleClass="analysis-progress" />
+        </VBox>
 
-            <!-- Risk Summary Card -->
-            <VBox spacing="12" styleClass="card">
-                <HBox alignment="CENTER_LEFT" spacing="12">
-                    <Label text="Hasil Penilaian Risiko:" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
-                    <Label fx:id="lblBadgeRisiko" text="RISIKO SEDANG" styleClass="badge-sedang" />
+        <VBox fx:id="resultSection" visible="false" managed="false" spacing="12">
+            <VBox spacing="10" styleClass="card">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Hasil penilaian" styleClass="section-title" />
+                    <Label fx:id="lblBadgeRisiko" styleClass="badge-sedang" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="lblSkorRisiko" text="Skor Indikator: 45" style="-fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+                    <Label fx:id="lblSkorRisiko" styleClass="field-label" />
                 </HBox>
-
-                <!-- Educational Disclaimer Box -->
-                <VBox styleClass="disclaimer-box" spacing="4">
-                    <Label text="⚠️ Batasan &amp; Pernyataan Edukasi" style="-fx-font-weight: bold; -fx-text-fill: #92400e;" />
-                    <Label fx:id="lblDisclaimer"
-                           text="Hasil analisis bersifat deteksi awal untuk pembelajaran dan tidak menetapkan secara pasti bahwa suatu pesan atau pengirim adalah penipu. Selalu verifikasi langsung ke pihak resmi."
-                           wrapText="true" />
+                <VBox spacing="4" styleClass="inset-panel">
+                    <Label text="Langkah verifikasi" styleClass="field-label" />
+                    <Label fx:id="lblSaranVerifikasi" wrapText="true" />
                 </VBox>
+                <Label text="Alasan penilaian" styleClass="field-label" />
+                <Label fx:id="lblAlasanPenilaian" wrapText="true" />
+                <Label fx:id="lblDisclaimer" wrapText="true" styleClass="card-subtitle" />
             </VBox>
 
-            <!-- Two-column: OCR Extracted Text & Matched Indicators -->
-            <HBox spacing="16">
-                <!-- Left: Extracted Text -->
-                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
-                    <Label text="📄 Teks Hasil Ekstraksi OCR" style="-fx-font-weight: bold; -fx-text-fill: #1e293b;" />
-                    <TextArea fx:id="txtOcrExtracted" editable="false" wrapText="true" prefHeight="200"
-                              style="-fx-font-family: monospace; -fx-font-size: 12px;" />
-                </VBox>
-
-                <!-- Right: Matched Indicators Table -->
-                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
-                    <Label text="🎯 Indikator Penipuan yang Ditemukan" style="-fx-font-weight: bold; -fx-text-fill: #1e293b;" />
-                    <TableView fx:id="tableIndikatorCocok" prefHeight="200">
-                        <columns>
-                            <TableColumn fx:id="colIndikatorNama" text="Nama Indikator" prefWidth="180" />
-                            <TableColumn fx:id="colIndikatorTeks" text="Potongan Teks" prefWidth="140" />
-                            <TableColumn fx:id="colIndikatorBobot" text="Bobot" prefWidth="70" />
-                        </columns>
-                    </TableView>
-                </VBox>
-            </HBox>
-
-            <!-- Bottom: Reasoning & Advice Cards -->
-            <VBox spacing="12" styleClass="card">
-                <Label text="📋 Alasan Penilaian" style="-fx-font-weight: bold; -fx-text-fill: #0f172a;" />
-                <Label fx:id="lblAlasanPenilaian" text="-" wrapText="true" style="-fx-text-fill: #334155;" />
-
-                <Separator />
-
-                <Label text="💡 Rekomendasi Langkah Verifikasi Aman" style="-fx-font-weight: bold; -fx-text-fill: #0f172a;" />
-                <Label fx:id="lblSaranVerifikasi" text="-" wrapText="true" style="-fx-text-fill: #047857;" />
+            <VBox spacing="8" styleClass="card">
+                <Label text="Indikator yang ditemukan" styleClass="section-title" />
+                <TableView fx:id="tableIndikatorCocok" prefHeight="164">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                    <placeholder><Label text="Tidak ada indikator yang cocok." styleClass="muted-text" /></placeholder>
+                    <columns>
+                        <TableColumn fx:id="colIndikatorNama" text="Indikator" prefWidth="180" />
+                        <TableColumn fx:id="colIndikatorTeks" text="Potongan teks" prefWidth="180" />
+                        <TableColumn fx:id="colIndikatorBobot" text="Bobot" prefWidth="70" />
+                    </columns>
+                </TableView>
             </VBox>
 
+            <VBox spacing="8" styleClass="card">
+                <Label text="Teks hasil OCR" styleClass="section-title" />
+                <TextArea fx:id="txtOcrExtracted" editable="false" wrapText="true" prefRowCount="5" accessibleText="Teks hasil ekstraksi OCR" />
+            </VBox>
         </VBox>
-
     </VBox>
 </ScrollPane>

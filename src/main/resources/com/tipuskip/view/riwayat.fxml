@@ -6,21 +6,23 @@
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.tipuskip.controller.RiwayatController"
-      spacing="16" stylesheets="@../css/style.css">
+      spacing="12" styleClass="page" stylesheets="@../css/style.css">
 
-    <Label text="📜 Riwayat Aktivitas &amp; Materi Edukasi" styleClass="card-title" />
+    <Label text="Riwayat aktivitas" styleClass="card-title" />
 
     <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
-        <!-- Tab 1: Riwayat Simulasi -->
-        <Tab text="Riwayat Simulasi">
-            <VBox spacing="12" style="-fx-padding: 16px;">
+        <!-- Tab 1: Simulasi -->
+        <Tab text="Simulasi">
+            <VBox spacing="12" styleClass="tab-content">
                 <HBox alignment="CENTER_LEFT" spacing="12">
-                    <Label text="Daftar Hasil Latihan Simulasi Anda:" style="-fx-font-weight: bold;" />
+                    <Label text="Hasil simulasi" style="-fx-font-weight: bold;" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Button text="🔄 Refresh" onAction="#muatRiwayatSimulasi" styleClass="btn-secondary" />
+                    <Button text="Muat ulang" onAction="#muatRiwayatSimulasi" styleClass="btn-secondary" />
                 </HBox>
 
-                <TableView fx:id="tableRiwayatSimulasi" prefHeight="400">
+                <TableView fx:id="tableRiwayatSimulasi" minHeight="0" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                    <placeholder><Label text="Belum ada hasil simulasi tersimpan." styleClass="muted-text" /></placeholder>
                     <columns>
                         <TableColumn fx:id="colSimId" text="ID" prefWidth="50" />
                         <TableColumn fx:id="colSimJudul" text="Judul Skenario" prefWidth="300" />
@@ -33,16 +35,18 @@
             </VBox>
         </Tab>
 
-        <!-- Tab 2: Riwayat Analisis Screenshot -->
-        <Tab text="Riwayat Analisis Screenshot">
-            <VBox spacing="12" style="-fx-padding: 16px;">
+        <!-- Tab 2: Analisis OCR -->
+        <Tab text="Analisis OCR">
+            <VBox spacing="12" styleClass="tab-content">
                 <HBox alignment="CENTER_LEFT" spacing="12">
-                    <Label text="Daftar Analisis Tangkapan Layar:" style="-fx-font-weight: bold;" />
+                    <Label text="Hasil analisis" style="-fx-font-weight: bold;" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Button text="🔄 Refresh" onAction="#muatRiwayatAnalisis" styleClass="btn-secondary" />
+                    <Button text="Muat ulang" onAction="#muatRiwayatAnalisis" styleClass="btn-secondary" />
                 </HBox>
 
-                <TableView fx:id="tableRiwayatAnalisis" prefHeight="400">
+                <TableView fx:id="tableRiwayatAnalisis" minHeight="0" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                    <placeholder><Label text="Belum ada hasil analisis tersimpan." styleClass="muted-text" /></placeholder>
                     <columns>
                         <TableColumn fx:id="colAnaId" text="ID" prefWidth="50" />
                         <TableColumn fx:id="colAnaNamaFile" text="Nama Gambar" prefWidth="220" />
@@ -57,7 +61,7 @@
 
         <!-- Tab 3: Modus & Tips Pencegahan (PRD FR-11) -->
         <Tab text="Materi Edukasi Pencegahan">
-            <ScrollPane fitToWidth="true" style="-fx-padding: 16px;">
+            <ScrollPane fitToWidth="true" styleClass="tab-content">
                 <VBox spacing="16">
                     <VBox styleClass="card" spacing="8">
                         <Label text="1. Modus Phishing &amp; Permintaan OTP" styleClass="card-title" />

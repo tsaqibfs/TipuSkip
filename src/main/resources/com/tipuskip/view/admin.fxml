@@ -6,23 +6,26 @@
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.tipuskip.controller.AdminController"
-      spacing="16" stylesheets="@../css/style.css">
+      spacing="12" styleClass="page" stylesheets="@../css/style.css">
 
     <HBox alignment="CENTER_LEFT" spacing="12">
-        <Label text="⚙️ Admin Panel - Pengelolaan Skenario &amp; Indikator" styleClass="card-title" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
-        <Button text="🚪 Logout Admin" onAction="#handleLogoutAdmin" styleClass="btn-danger" style="-fx-font-size: 12px; -fx-padding: 6 14;" />
+        <Label text="Pengelolaan skenario dan indikator" styleClass="card-title" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+        <Button text="Keluar Admin" onAction="#handleLogoutAdmin" styleClass="btn-danger" style="-fx-font-size: 12px; -fx-padding: 6 14;" />
     </HBox>
 
     <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
 
         <!-- Tab 1: Kelola Skenario (FR-12) -->
         <Tab text="Kelola Skenario">
-            <VBox spacing="12" style="-fx-padding: 16px;">
-                <HBox spacing="16">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll">
+                <VBox spacing="12" styleClass="tab-content">
+                <VBox spacing="14">
                     <!-- Left: Table of Scenarios -->
-                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <VBox spacing="8" minWidth="0">
                         <Label text="Daftar Skenario Simulasi:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="tableSkenario" prefHeight="300">
+                        <TableView fx:id="tableSkenario" prefHeight="188">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                    <placeholder><Label text="Belum ada skenario yang dapat ditampilkan." styleClass="muted-text" /></placeholder>
                             <columns>
                                 <TableColumn fx:id="colSkId" text="ID" prefWidth="40" />
                                 <TableColumn fx:id="colSkJudul" text="Judul" prefWidth="200" />
@@ -33,38 +36,46 @@
                             </columns>
                         </TableView>
                         <HBox spacing="8">
-                            <Button text="🗑 Hapus Skenario" onAction="#handleHapusSkenario" styleClass="btn-danger" />
-                            <Button text="⚡ Ubah Status Aktif" onAction="#handleToggleStatusSkenario" styleClass="btn-secondary" />
-                            <Button text="🔄 Refresh" onAction="#muatDataSkenario" styleClass="btn-secondary" />
+                            <Button text="Hapus skenario" onAction="#handleHapusSkenario" styleClass="btn-danger" />
+                            <Button text="Ubah status" onAction="#handleToggleStatusSkenario" styleClass="btn-secondary" />
+                            <Button text="Muat ulang" onAction="#muatDataSkenario" styleClass="btn-secondary" />
                         </HBox>
                     </VBox>
 
                     <!-- Right: Form Tambah/Ubah Skenario -->
-                    <VBox spacing="10" prefWidth="350" styleClass="card">
+                    <VBox spacing="10" minWidth="0" styleClass="card">
                         <Label fx:id="lblFormSkenario" text="Kelola Skenario (Tambah / Ubah)" styleClass="card-title" />
-                        <TextField fx:id="txtSkJudul" promptText="Judul Skenario" />
-                        <TextArea fx:id="txtSkDeskripsi" promptText="Deskripsi Skenario" prefHeight="60" wrapText="true" />
-                        <ComboBox fx:id="cbSkJenis" promptText="Jenis (PESAN / TELEPON)" maxWidth="Infinity" />
-                        <TextField fx:id="txtSkKategori" promptText="Kategori (e.g. Lowongan Kerja)" />
+                        <Label text="Judul" styleClass="field-label" />
+                        <TextField fx:id="txtSkJudul" accessibleText="Judul" promptText="Judul Skenario" />
+                        <Label text="Deskripsi" styleClass="field-label" />
+                        <TextArea fx:id="txtSkDeskripsi" accessibleText="Deskripsi" promptText="Deskripsi Skenario" prefHeight="60" wrapText="true" />
+                        <Label text="Jenis" styleClass="field-label" />
+                        <ComboBox fx:id="cbSkJenis" accessibleText="Jenis" promptText="Jenis (PESAN / TELEPON)" maxWidth="Infinity" />
+                        <Label text="Kategori" styleClass="field-label" />
+                        <TextField fx:id="txtSkKategori" accessibleText="Kategori" promptText="Kategori (e.g. Lowongan Kerja)" />
                         <ComboBox fx:id="cbSkTingkat" promptText="Tingkat Kesulitan" maxWidth="Infinity" />
                         <HBox spacing="8">
-                            <Button text="💾 Simpan Baru" onAction="#handleTambahSkenario" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-primary" />
-                            <Button text="✏️ Perbarui" onAction="#handleUbahSkenario" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-secondary" />
+                            <Button text="Simpan baru" onAction="#handleTambahSkenario" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-primary" />
+                            <Button text="Perbarui" onAction="#handleUbahSkenario" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-secondary" />
                         </HBox>
-                        <Button text="❌ Bersihkan Form" onAction="#handleResetFormSkenario" maxWidth="Infinity" styleClass="btn-secondary" />
+                        <Button text="Bersihkan formulir" onAction="#handleResetFormSkenario" maxWidth="Infinity" styleClass="btn-secondary" />
                     </VBox>
-                </HBox>
-            </VBox>
+                </VBox>
+                </VBox>
+            </ScrollPane>
         </Tab>
 
         <!-- Tab 2: Kelola Indikator Penipuan (FR-13) -->
         <Tab text="Kelola Indikator Penipuan">
-            <VBox spacing="12" style="-fx-padding: 16px;">
-                <HBox spacing="16">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll">
+                <VBox spacing="12" styleClass="tab-content">
+                <VBox spacing="14">
                     <!-- Left: Table of Indicators -->
-                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <VBox spacing="8" minWidth="0">
                         <Label text="Daftar Indikator Pola &amp; Regex:" style="-fx-font-weight: bold;" />
-                        <TableView fx:id="tableIndikator" prefHeight="300">
+                        <TableView fx:id="tableIndikator" prefHeight="188">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                    <placeholder><Label text="Belum ada indikator yang dapat ditampilkan." styleClass="muted-text" /></placeholder>
                             <columns>
                                 <TableColumn fx:id="colIndId" text="ID" prefWidth="40" />
                                 <TableColumn fx:id="colIndNama" text="Nama Indikator" prefWidth="180" />
@@ -75,29 +86,36 @@
                             </columns>
                         </TableView>
                         <HBox spacing="8">
-                            <Button text="🗑 Hapus Indikator" onAction="#handleHapusIndikator" styleClass="btn-danger" />
-                            <Button text="⚡ Ubah Status Aktif" onAction="#handleToggleStatusIndikator" styleClass="btn-secondary" />
-                            <Button text="🔄 Refresh" onAction="#muatDataIndikator" styleClass="btn-secondary" />
+                            <Button text="Hapus indikator" onAction="#handleHapusIndikator" styleClass="btn-danger" />
+                            <Button text="Ubah status" onAction="#handleToggleStatusIndikator" styleClass="btn-secondary" />
+                            <Button text="Muat ulang" onAction="#muatDataIndikator" styleClass="btn-secondary" />
                         </HBox>
                     </VBox>
 
                     <!-- Right: Form Tambah/Ubah Indikator Baru -->
-                    <VBox spacing="10" prefWidth="350" styleClass="card">
+                    <VBox spacing="10" minWidth="0" styleClass="card">
                         <Label fx:id="lblFormIndikator" text="Kelola Indikator (Tambah / Ubah)" styleClass="card-title" />
-                        <TextField fx:id="txtIndNama" promptText="Nama Indikator" />
-                        <TextField fx:id="txtIndPola" promptText="Pola Regex / Kata Kunci" />
-                        <ComboBox fx:id="cbIndTipe" promptText="Tipe (KEYWORD / REGEX)" maxWidth="Infinity" />
-                        <Spinner fx:id="spnIndBobot" editable="true" maxWidth="Infinity" />
-                        <TextArea fx:id="txtIndDeskripsi" promptText="Deskripsi Analisis" prefHeight="50" wrapText="true" />
-                        <TextArea fx:id="txtIndSaran" promptText="Saran Verifikasi Aman" prefHeight="50" wrapText="true" />
+                        <Label text="Nama indikator" styleClass="field-label" />
+                        <TextField fx:id="txtIndNama" accessibleText="Nama indikator" promptText="Nama Indikator" />
+                        <Label text="Pola pencocokan" styleClass="field-label" />
+                        <TextField fx:id="txtIndPola" accessibleText="Pola pencocokan" promptText="Pola Regex / Kata Kunci" />
+                        <Label text="Tipe pencocokan" styleClass="field-label" />
+                        <ComboBox fx:id="cbIndTipe" accessibleText="Tipe pencocokan" promptText="Tipe (KEYWORD / REGEX)" maxWidth="Infinity" />
+                        <Label text="Bobot risiko" styleClass="field-label" />
+                        <Spinner fx:id="spnIndBobot" accessibleText="Bobot risiko" editable="true" maxWidth="Infinity" />
+                        <Label text="Deskripsi" styleClass="field-label" />
+                        <TextArea fx:id="txtIndDeskripsi" accessibleText="Deskripsi" promptText="Deskripsi Analisis" prefHeight="50" wrapText="true" />
+                        <Label text="Saran verifikasi" styleClass="field-label" />
+                        <TextArea fx:id="txtIndSaran" accessibleText="Saran verifikasi" promptText="Saran Verifikasi Aman" prefHeight="50" wrapText="true" />
                         <HBox spacing="8">
-                            <Button text="💾 Simpan Baru" onAction="#handleTambahIndikator" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-primary" />
-                            <Button text="✏️ Perbarui" onAction="#handleUbahIndikator" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-secondary" />
+                            <Button text="Simpan baru" onAction="#handleTambahIndikator" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-primary" />
+                            <Button text="Perbarui" onAction="#handleUbahIndikator" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-secondary" />
                         </HBox>
-                        <Button text="❌ Bersihkan Form" onAction="#handleResetFormIndikator" maxWidth="Infinity" styleClass="btn-secondary" />
+                        <Button text="Bersihkan formulir" onAction="#handleResetFormIndikator" maxWidth="Infinity" styleClass="btn-secondary" />
                     </VBox>
-                </HBox>
-            </VBox>
+                </VBox>
+                </VBox>
+            </ScrollPane>
         </Tab>
 
     </TabPane>

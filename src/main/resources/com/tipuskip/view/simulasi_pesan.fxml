@@ -10,44 +10,43 @@
 
     <!-- Left Sidebar: Skenario Selector, Theme Switcher & Realtime Stats -->
     <left>
-        <VBox spacing="9" prefWidth="285" styleClass="card">
-            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-            <Label text="💬 Simulasi Pesan Interaktif" styleClass="card-title" />
+        <ScrollPane prefWidth="246" fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll">
+        <VBox spacing="10" styleClass="card, simulation-settings">
+            <Label text="Simulasi pesan" styleClass="card-title" />
             <Label text="Uji ketangkasan menghadapi berbagai modus penipuan di media sosial." styleClass="card-subtitle" wrapText="true" />
 
             <Separator />
 
             <!-- Platform Switcher -->
             <VBox spacing="6">
-                <Label text="🎨 Tampilan Media Sosial:" style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #1e293b;" />
+                <Label text="Tema percakapan" styleClass="field-label" />
                 <ComboBox fx:id="cbPlatformTheme" promptText="-- Ganti Tampilan Chat --" maxWidth="Infinity" styleClass="platform-combobox" />
             </VBox>
 
             <!-- Scenario Selection -->
             <VBox spacing="6">
-                <Label text="Pilih Skenario Percakapan:" style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #1e293b;" />
+                <Label text="Skenario percakapan" styleClass="field-label" />
                 <ComboBox fx:id="cbSkenario" promptText="-- Pilih Skenario Pesan --" maxWidth="Infinity" style="-fx-cursor: hand;" />
             </VBox>
 
             <!-- Scenario Metadata Box -->
-            <VBox fx:id="infoCard" spacing="6" style="-fx-background-color: #f8fafc; -fx-padding: 10px; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px;">
+            <HBox spacing="8">
+                <Button fx:id="btnMulaiSimulasi" text="Mulai simulasi" onAction="#handleMulaiSimulasi" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn-primary" />
+                <Button fx:id="btnReset" text="Reset" onAction="#handleReset" styleClass="btn-secondary" />
+            </HBox>
+
+            <VBox fx:id="infoCard" spacing="6" styleClass="inset-panel">
                 <HBox spacing="8" alignment="CENTER_LEFT">
-                    <Label fx:id="lblKategori" text="Kategori: -" styleClass="edu-tag" />
+                    <Label fx:id="lblKategori" wrapText="true" minWidth="0" text="Kategori: -" styleClass="edu-tag" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="lblKesulitan" text="MUDAH" styleClass="badge-rendah" />
+                    <Label fx:id="lblKesulitan" minWidth="-Infinity" text="MUDAH" styleClass="badge-rendah" />
                 </HBox>
                 <Label fx:id="lblDeskripsi" text="Silakan pilih skenario untuk memulai simulasi." wrapText="true" style="-fx-text-fill: #475569; -fx-font-size: 12px;" />
             </VBox>
 
-            <HBox spacing="8">
-                <Button fx:id="btnMulaiSimulasi" text="▶ Mulai Simulasi" onAction="#handleMulaiSimulasi" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn-primary" />
-                <Button fx:id="btnReset" text="🔄 Reset" onAction="#handleReset" styleClass="btn-secondary" />
-            </HBox>
-
-            <Region VBox.vgrow="ALWAYS" />
 
             <!-- Progress & Live Score Box -->
-            <VBox spacing="8" style="-fx-background-color: #eff6ff; -fx-padding: 12px; -fx-background-radius: 10px; -fx-border-color: #bfdbfe; -fx-border-radius: 10px;">
+            <VBox spacing="8" styleClass="inset-panel">
                 <HBox alignment="CENTER_LEFT">
                     <Label text="Status Langkah:" style="-fx-font-size: 11px; -fx-text-fill: #1e40af; -fx-font-weight: bold;" />
                     <Region HBox.hgrow="ALWAYS" />
@@ -57,18 +56,20 @@
                 <HBox alignment="CENTER_LEFT">
                     <VBox spacing="2">
                         <Label text="Skor Keamanan" style="-fx-font-size: 11px; -fx-text-fill: #1e40af; -fx-font-weight: bold;" />
-                        <Label fx:id="lblSkorLive" text="100 / 100" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1d4ed8;" />
+                        <Label fx:id="lblSkorLive" text="100 / 100" styleClass="score-value" />
                     </VBox>
                     <Region HBox.hgrow="ALWAYS" />
-                    <Label fx:id="lblSkorStatus" text="🛡️ AMAN" styleClass="badge-rendah" />
+                    <Label fx:id="lblSkorStatus" minWidth="-Infinity" text="🛡️ AMAN" styleClass="badge-rendah" />
                 </HBox>
             </VBox>
         </VBox>
+        </ScrollPane>
     </left>
 
     <!-- Center: Authentic WhatsApp/Instagram/Messenger/TikTok Simulation -->
     <center>
-        <VBox spacing="10" style="-fx-padding: 0 0 0 10;">
+        <ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" styleClass="content-scroll">
+        <VBox spacing="10" styleClass="simulation-main">
             <!-- Chat Window Container with Dynamic Platform Theme Classes -->
             <VBox fx:id="chatWindow" VBox.vgrow="ALWAYS" styleClass="chat-window, theme-whatsapp">
                 <!-- Chat Window Top Header -->
@@ -76,24 +77,24 @@
                     <StackPane fx:id="avatarContainer" styleClass="chat-avatar-circle">
                         <Label fx:id="lblAvatarText" text="👤" style="-fx-font-size: 16px; -fx-text-fill: #ffffff;" />
                     </StackPane>
-                    <VBox spacing="1">
+                    <VBox spacing="1" HBox.hgrow="ALWAYS" minWidth="0">
                         <HBox alignment="CENTER_LEFT" spacing="6">
-                            <Label fx:id="lblChatHeaderName" text="Pilih Skenario untuk Memulai" styleClass="chat-header-title" />
+                            <Label fx:id="lblChatHeaderName" minWidth="0" wrapText="true" text="Pilih Skenario untuk Memulai" styleClass="chat-header-title" />
                             <Label fx:id="lblVerifiedBadge" text="✓" visible="false" managed="false" styleClass="badge-verified-social" />
                         </HBox>
-                        <Label fx:id="lblChatHeaderStatus" text="Nomor Tidak Dikenal (+62-XXX) • Simulasi Aman" styleClass="chat-header-status" />
+                        <Label fx:id="lblChatHeaderStatus" minWidth="0" wrapText="true" text="Percakapan latihan" styleClass="chat-header-status" />
                     </VBox>
                     <Region HBox.hgrow="ALWAYS" />
                     <!-- Right header tools (Call icon, Video call icon, Security badge) -->
                     <HBox alignment="CENTER_RIGHT" spacing="8">
                         <Label fx:id="lblHeaderCallIcon" text="📞" styleClass="header-social-action-icon" />
                         <Label fx:id="lblHeaderVideoIcon" text="📹" styleClass="header-social-action-icon" />
-                        <Label fx:id="lblHeaderSecurity" text="🔒 Simulasi Terenkripsi" styleClass="chat-header-security-badge" />
+                        <Label fx:id="lblHeaderSecurity" text="Simulasi" styleClass="chat-header-security-badge" />
                     </HBox>
                 </HBox>
 
                 <!-- Scrollable Chat Bubble Area -->
-                <ScrollPane fx:id="chatScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                <ScrollPane fx:id="chatScrollPane" minHeight="122" prefHeight="250" fitToWidth="true" VBox.vgrow="ALWAYS"
                             styleClass="chat-scroll-pane">
                     <VBox fx:id="chatBox" spacing="10" style="-fx-padding: 8px 12px;">
                         <!-- Bubbles dynamically added -->
@@ -123,6 +124,7 @@
                 </VBox>
             </VBox>
         </VBox>
+        </ScrollPane>
     </center>
 
 </BorderPane>

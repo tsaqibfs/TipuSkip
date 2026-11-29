@@ -6,115 +6,113 @@
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.tipuskip.controller.EdukasiController"
-      spacing="16" stylesheets="@../css/style.css">
+      spacing="12" styleClass="page" stylesheets="@../css/style.css">
 
     <!-- Header Section -->
     <HBox alignment="CENTER_LEFT" spacing="12">
         <VBox spacing="2">
-            <Label text="📚 Pusat Edukasi Pencegahan Penipuan Digital (FR-11)" styleClass="card-title" />
-            <Label text="Kenali taktik rekayasa sosial, ciri-ciri modus penipuan terkini, dan langkah darurat perlindungan diri." styleClass="card-subtitle" />
+            <Label text="Edukasi pencegahan penipuan" styleClass="card-title" />
+            <Label text="Kenali taktik rekayasa sosial, ciri-ciri modus penipuan terkini, dan langkah darurat perlindungan diri." styleClass="card-subtitle" wrapText="true" />
         </VBox>
-        <Region HBox.hgrow="ALWAYS" />
-        <Label text="🛡️ Anti-Scam Guide 2026" styleClass="badge-rendah" />
     </HBox>
 
     <!-- Main Tab Navigation for Educational Materials -->
     <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
 
         <!-- TAB 1: 6 MODUS PENIPUAN TERPOPULER -->
-        <Tab text="📌 6 Modus Terpopuler">
-            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-padding: 12px 0 0 0;">
+        <Tab text="Modus penipuan">
+            <ScrollPane fitToWidth="true" styleClass="content-scroll, tab-content">
                 <VBox spacing="14">
                     <!-- Modus 1 -->
                     <VBox styleClass="edu-card" spacing="8">
                         <HBox alignment="CENTER_LEFT" spacing="8">
-                            <Label text="1. Modus Malware Berkas APK (Kurir Paket &amp; Surat Undangan)" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" />
+                            <Label text="1. Modus Malware Berkas APK (Kurir Paket &amp; Surat Undangan)" styleClass="section-title" wrapText="true" />
                             <Region HBox.hgrow="ALWAYS" />
                             <Label text="Tingkat Bahaya: KRITIS" styleClass="badge-tinggi" />
                         </HBox>
                         <Label text="Pelaku mengirimkan pesan WhatsApp dengan berkas berakhiran .APK berkedok foto paket rusak (J&amp;T, JNE, SiCepat), surat undangan pernikahan digital, atau tagihan PLN. Saat berkas diinstal, aplikasi menyadap izin SMS untuk meneruskan kode OTP mobile banking korban secara diam-diam." wrapText="true" style="-fx-text-fill: #475569;" />
-                        <HBox alignment="CENTER_LEFT" spacing="6" style="-fx-background-color: #f0fdf4; -fx-padding: 8px 12px; -fx-background-radius: 6px;">
-                            <Label text="💡 Trik Pencegahan:" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
+                        <VBox spacing="4" styleClass="education-tip">
+                            <Label text="Pencegahan" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
                             <Label text="Foto asli selalu berformat .JPG/.PNG. Jangan pernah menginstal berkas .APK di luar toko aplikasi resmi!" wrapText="true" style="-fx-text-fill: #15803d;" />
-                        </HBox>
+                        </VBox>
                     </VBox>
 
                     <!-- Modus 2 -->
                     <VBox styleClass="edu-card" spacing="8">
                         <HBox alignment="CENTER_LEFT" spacing="8">
-                            <Label text="2. Modus Freelance Task Scam (Like &amp; Subscribe Berhadiah)" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" />
+                            <Label text="2. Modus Freelance Task Scam (Like &amp; Subscribe Berhadiah)" styleClass="section-title" wrapText="true" />
                             <Region HBox.hgrow="ALWAYS" />
                             <Label text="Tingkat Bahaya: TINGGI" styleClass="badge-tinggi" />
                         </HBox>
                         <Label text="Korban ditawari pekerjaan paruh waktu mudah seperti memberi 'Like' pada video YouTube atau follow akun e-commerce dengan imbalan harian. Korban diberi imbalan kecil di awal (misal Rp30.000) untuk membangun kepercayaan. Selanjutnya korban digiring ke grup Telegram dan dipaksa mentransfer uang deposit jutaan rupiah dengan dalih misi VIP berbonus besar." wrapText="true" style="-fx-text-fill: #475569;" />
-                        <HBox alignment="CENTER_LEFT" spacing="6" style="-fx-background-color: #f0fdf4; -fx-padding: 8px 12px; -fx-background-radius: 6px;">
-                            <Label text="💡 Trik Pencegahan:" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
+                        <VBox spacing="4" styleClass="education-tip">
+                            <Label text="Pencegahan" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
                             <Label text="Pekerjaan sah membayar Anda, bukan meminta Anda mentransfer uang modal atau deposit terlebih dahulu." wrapText="true" style="-fx-text-fill: #15803d;" />
-                        </HBox>
+                        </VBox>
                     </VBox>
 
                     <!-- Modus 3 -->
                     <VBox styleClass="edu-card" spacing="8">
                         <HBox alignment="CENTER_LEFT" spacing="8">
-                            <Label text="3. Modus Panggilan Telepon Darurat Bank &amp; Manipulasi OTP" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" />
+                            <Label text="3. Modus Panggilan Telepon Darurat Bank &amp; Manipulasi OTP" styleClass="section-title" wrapText="true" />
                             <Region HBox.hgrow="ALWAYS" />
                             <Label text="Tingkat Bahaya: KRITIS" styleClass="badge-tinggi" />
                         </HBox>
                         <Label text="Penipu menelepon mengaku sebagai customer service resmi bank. Pelaku mengabarkan adanya transaksi liar ratusan ribu hingga jutaan rupiah dan mendesak nasabah menyebutkan 6 digit kode OTP verifikasi untuk 'membatalkan transaksi'. Kode tersebut sebenarnya adalah OTP pengesahan transfer milik penipu." wrapText="true" style="-fx-text-fill: #475569;" />
-                        <HBox alignment="CENTER_LEFT" spacing="6" style="-fx-background-color: #f0fdf4; -fx-padding: 8px 12px; -fx-background-radius: 6px;">
-                            <Label text="💡 Trik Pencegahan:" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
+                        <VBox spacing="4" styleClass="education-tip">
+                            <Label text="Pencegahan" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
                             <Label text="Petugas bank resmi TIDAK PERNAH meminta kode OTP atau PIN Anda dalam kondisi apa pun. Segera tutup telepon dan verifikasi ke nomor resmi bank!" wrapText="true" style="-fx-text-fill: #15803d;" />
-                        </HBox>
+                        </VBox>
                     </VBox>
 
                     <!-- Modus 4 -->
                     <VBox styleClass="edu-card" spacing="8">
                         <HBox alignment="CENTER_LEFT" spacing="8">
-                            <Label text="4. Modus Kenaikan Tarif Bank Menjadi Rp150.000 / Bulan" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" />
+                            <Label text="4. Modus Kenaikan Tarif Bank Menjadi Rp150.000 / Bulan" styleClass="section-title" wrapText="true" />
                             <Region HBox.hgrow="ALWAYS" />
                             <Label text="Tingkat Bahaya: TINGGI" styleClass="badge-sedang" />
                         </HBox>
                         <Label text="Penelepon atau pesan WA mengabarkan adanya kenaikan tarif autodebet antarbank menjadi nominal yang sangat mahal. Pelaku memanfaatkan rasa keberatan korban agar korban bersedia mengisi form pembatalan online yang meminta nomor kartu ATM, masa berlaku, dan 3 digit nomor CVV/CVC rahasia di balik kartu." wrapText="true" style="-fx-text-fill: #475569;" />
-                        <HBox alignment="CENTER_LEFT" spacing="6" style="-fx-background-color: #f0fdf4; -fx-padding: 8px 12px; -fx-background-radius: 6px;">
-                            <Label text="💡 Trik Pencegahan:" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
+                        <VBox spacing="4" styleClass="education-tip">
+                            <Label text="Pencegahan" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
                             <Label text="Jangan pernah membagikan 3 digit kode CVV di balik kartu debit/kredit kepada siapa pun atau di formulir online yang tidak jelas." wrapText="true" style="-fx-text-fill: #15803d;" />
-                        </HBox>
+                        </VBox>
                     </VBox>
 
                     <!-- Modus 5 -->
                     <VBox styleClass="edu-card" spacing="8">
                         <HBox alignment="CENTER_LEFT" spacing="8">
-                            <Label text="5. Modus Surat Tilang Elektronik (ETLE) Palsu" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" />
+                            <Label text="5. Modus Surat Tilang Elektronik (ETLE) Palsu" styleClass="section-title" wrapText="true" />
                             <Region HBox.hgrow="ALWAYS" />
                             <Label text="Tingkat Bahaya: TINGGI" styleClass="badge-sedang" />
                         </HBox>
                         <Label text="Pelaku mengaku Korlantas Polri mengabarkan pelanggaran tilang kamera ETLE via pesan singkat. Korban diancam pemblokiran STNK dalam 24 jam jika tidak membuka berkas lampiran yang ternyata adalah file APK pencuri data." wrapText="true" style="-fx-text-fill: #475569;" />
-                        <HBox alignment="CENTER_LEFT" spacing="6" style="-fx-background-color: #f0fdf4; -fx-padding: 8px 12px; -fx-background-radius: 6px;">
-                            <Label text="💡 Trik Pencegahan:" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
+                        <VBox spacing="4" styleClass="education-tip">
+                            <Label text="Pencegahan" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
                             <Label text="Surat tilang resmi dikirim melalui pos fisik oleh Korlantas Polri atau dapat dicek mandiri melalui situs etle-korlantas.info." wrapText="true" style="-fx-text-fill: #15803d;" />
-                        </HBox>
+                        </VBox>
                     </VBox>
 
                     <!-- Modus 6 -->
                     <VBox styleClass="edu-card" spacing="8">
                         <HBox alignment="CENTER_LEFT" spacing="8">
-                            <Label text="6. Modus Pemenang Undian Marketplace &amp; Tautan Phishing" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" />
+                            <Label text="6. Modus Pemenang Undian Marketplace &amp; Tautan Phishing" styleClass="section-title" wrapText="true" />
                             <Region HBox.hgrow="ALWAYS" />
                             <Label text="Tingkat Bahaya: SEDANG" styleClass="badge-rendah" />
                         </HBox>
                         <Label text="Pengumuman fiktif via SMS bahwa nomor Anda memenangkan ratusan juta dari Shopee, Tokopedia, atau Telkomsel. Tautan mengarah ke situs kloningan yang meminta input username, password, dan OTP akun e-wallet." wrapText="true" style="-fx-text-fill: #475569;" />
-                        <HBox alignment="CENTER_LEFT" spacing="6" style="-fx-background-color: #f0fdf4; -fx-padding: 8px 12px; -fx-background-radius: 6px;">
-                            <Label text="💡 Trik Pencegahan:" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
+                        <VBox spacing="4" styleClass="education-tip">
+                            <Label text="Pencegahan" style="-fx-font-weight: bold; -fx-text-fill: #166534;" />
                             <Label text="Cek alamat URL pada browser. Pastikan domain resmi berakhiran .co.id atau .com resmi perusahaan, bukan domain gratisan .online atau shortlink." wrapText="true" style="-fx-text-fill: #15803d;" />
-                        </HBox>
+                        </VBox>
                     </VBox>
                 </VBox>
             </ScrollPane>
         </Tab>
 
         <!-- TAB 2: CIRI-CIRI UTAMA (RED FLAGS) -->
-        <Tab text="🚩 Ciri-Ciri Utama (Red Flags)">
-            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-padding: 12px 0 0 0;">
+        <Tab text="Tanda bahaya">
+            <ScrollPane fitToWidth="true" styleClass="content-scroll, tab-content">
                 <VBox spacing="14">
                     <VBox styleClass="card" spacing="12">
                         <Label text="5 Sinyal Bahaya yang Selalu Ada Pada Pesan Penipuan:" styleClass="card-title" />
@@ -166,8 +164,8 @@
         </Tab>
 
         <!-- TAB 3: KAMUS ISTILAH KEJAHATAN SIBER -->
-        <Tab text="📖 Kamus Istilah Siber">
-            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-padding: 12px 0 0 0;">
+        <Tab text="Kamus siber">
+            <ScrollPane fitToWidth="true" styleClass="content-scroll, tab-content">
                 <VBox spacing="12">
                     <GridPane hgap="14" vgap="14">
                         <columnConstraints>
@@ -216,8 +214,8 @@
         </Tab>
 
         <!-- TAB 4: PANDUAN TINDAKAN DARURAT -->
-        <Tab text="🚨 Panduan Darurat Jika Menjadi Korban">
-            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-padding: 12px 0 0 0;">
+        <Tab text="Panduan darurat">
+            <ScrollPane fitToWidth="true" styleClass="content-scroll, tab-content">
                 <VBox spacing="14">
                     <VBox styleClass="emergency-banner" spacing="10">
                         <HBox alignment="CENTER_LEFT" spacing="8">
